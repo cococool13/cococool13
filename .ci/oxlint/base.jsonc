@@ -58,6 +58,7 @@
     "unicorn/number-literal-case": "off",             // format: biome lowercases hex, this wants upper
     "unicorn/max-nested-calls": "off",                // size
     "unicorn/no-await-expression-member": "off",      // feature
+    "typescript/switch-exhaustiveness-check": ["error", { "considerDefaultExhaustiveForUnions": true }],
     "typescript/prefer-readonly-parameter-types": "off", // size: needs DeepReadonly on every parameter, including library types
     "typescript/explicit-function-return-type": "off",   // pair: typescript/explicit-module-boundary-types covers exports
     "typescript/explicit-member-accessibility": "off",   // pair: #private fields
@@ -90,6 +91,13 @@
       "rules": {
         "eslint/no-console": "off",                   // feature: scripts and tests report to the console
         "typescript/explicit-module-boundary-types": "off"
+      }
+    },
+    {
+      "files": ["**/*.config.*"],
+      "rules": {
+        "import/no-default-export": "off",            // feature: tools load a config file's default export
+        "import/no-commonjs": "off"                   // feature: cf/config has a helper named `exports`
       }
     }
   ]
